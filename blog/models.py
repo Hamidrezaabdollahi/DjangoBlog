@@ -1,3 +1,14 @@
 from django.db import models
 
-# Create your models here.
+
+class Post (models.Model):
+    POST_STATUS = (
+        ('drf', "draft"),
+        ('pub', "published")
+    )
+    title = models.CharField(max_length=100)
+    text = models.TextField()
+    datetime_created = models.DateTimeField(auto_now_add=True)
+    datetime_modified = models.DateTimeField(auto_now=True)
+    status = models.CharField(choices=POST_STATUS, max_length=3)
+    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)

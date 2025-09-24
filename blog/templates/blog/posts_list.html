@@ -1,0 +1,24 @@
+{% extends '_base.html' %}
+
+{% block app_title %}
+    posts list
+{% endblock app_title %}
+
+{% block app_content %}
+
+    <div class="col-9">
+        {% for post in posts_list %}
+            <div class="card shadow-sm my-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted small py-2">{{ post.datetime_created }}</h6>
+                    <p class="card-text py-3">
+                       {{ post.text }}
+                    </p>
+                    <a  class="btn btn-sm btn-success" href={% url "post_detail" post.id %} >Read More</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock app_content %}

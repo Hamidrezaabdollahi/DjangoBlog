@@ -1,3 +1,13 @@
 from django.shortcuts import render
 
-# Create your views here.
+from .models import Post
+
+
+def blogs_list_view(request):
+    posts_list = Post.objects.all()
+    return render(request, 'blog/posts_list.html', {'posts_list': posts_list})
+
+
+def blog_detail_view(request, pk):
+    post = Post.objects.get(pk=pk)
+    return render(request, 'blog/post_detail.html', {'post': post})

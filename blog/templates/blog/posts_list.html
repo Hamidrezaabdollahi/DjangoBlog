@@ -16,6 +16,8 @@
                        {{ post.text }}
                     </p>
                     <a  class="btn btn-sm btn-success" href={% url "post_detail" post.id %} >Read More</a>
+                    <a  class="btn btn-sm btn-warning" href={% url "post_update" post.id %} >Edit</a>
+                    <a  class="btn btn-sm btn-danger" href={% url "post_delete" post.id %} >Delete</a>
                 </div>
             </div>
         {% endfor %}

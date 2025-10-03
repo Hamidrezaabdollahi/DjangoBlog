@@ -24,11 +24,24 @@
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
                 <a class="nav-link" aria-current="page" href={% url 'posts_list' %}>Home</a>
-{#                <a class="nav-link" href="#">Blog</a>#}
+                {#                <a class="nav-link" href="#">Blog</a>#}
                 <a class="nav-link" aria-current="page" href={% url 'post_create' %}>Create</a>
             </div>
         </div>
-        <div class="mx-2 text-white">Welcome</div>
+        <div class="mx-2 text-white">
+            {% if user.is_authenticated %}
+                <div class="d-flex">
+                    <span> welcome {{ user.username }}  |   </span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="btn btn-danger mx-2 btn-sm" type="submit">Log out</button>
+                    </form>
+                </div>
+            {% else %}
+                <a class="btn btn-success btn-sm" href="{% url 'login' %}">Log in</a> |
+                <a class="btn btn-success btn-sm" href="{% url 'signup' %}">Sign up</a>
+            {% endif %}
+        </div>
     </div>
 </nav>
 
@@ -44,21 +57,8 @@
 <div class="container mt-4">
     <div class="row">
         {% block app_content %}
-        {%  endblock app_content %}
-        <div class="col-3">
-                <div class="card my-4">
-                    <h5 class="card-header">About</h5>
-                    <div class="card-body">
-                        <p class="card-text">We love python and django. So we created a blog site to share our
-                            thoughts</p>
-                        <a href="#"
-                           class="btn btn-sm btn-danger">
-                            More...
-                        </a>
-                    </div>
-                </div>
+        {% endblock app_content %}
 
-        </div>
     </div>
 </div>
 

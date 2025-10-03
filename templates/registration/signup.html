@@ -1,0 +1,17 @@
+hello{% extends '_base.html' %}
+
+{% block app_title %}
+    signup
+{% endblock app_title %}
+
+{% block app_content %}
+
+  <div class="container mt-2">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary " >sign up</button>
+    </form>
+  </div>
+
+{% endblock app_content %}
